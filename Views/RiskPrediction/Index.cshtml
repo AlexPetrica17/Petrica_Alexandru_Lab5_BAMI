@@ -1,0 +1,40 @@
+﻿@model Petrica_Alexandru_Lab5.Models.RiskPredictionViewModel
+
+@{
+    ViewData["Title"] = "Clasificare Risc";
+}
+
+<h2>Predictie Grad de Risc</h2>
+
+<hr />
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Index" method="post">
+            <div class="form-group mb-3">
+                <label class="control-label">Tip Inspectie</label>
+                <input asp-for="InspectionType" class="form-control" />
+            </div>
+
+            <div class="form-group mb-3">
+                <label class="control-label">Descriere Abatere</label>
+                <textarea asp-for="ViolationDescription" class="form-control" rows="3"></textarea>
+            </div>
+
+            <div class="form-group mb-3">
+                <input type="submit" value="Obtine Predictie" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+@if (!string.IsNullOrEmpty(Model.PredictedRisk))
+{
+    <div class="row mt-4">
+        <div class="col-md-6">
+            <div class="alert alert-info">
+                <h4>Rezultat Predictie:</h4>
+                <p><strong>@Model.PredictedRisk</strong></p>
+            </div>
+        </div>
+    </div>
+}
